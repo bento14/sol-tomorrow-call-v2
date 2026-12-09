@@ -6,9 +6,11 @@ SOL/USD price call for tomorrow (Dec 10) plus the single catalyst
 behind it. The sentence is assembled from its judged parts so the
 call stays complete: level, day, catalyst, mechanism.
 
-Market anchor (checked live Dec 9, 2026 ~15:00 UTC):
-  SOL ~$62.30, +4% on the day, intraday range $58.60-$63.30,
+Market anchor (checked live Dec 9, 2026 ~15:22 UTC):
+  SOL ~$62.65, +6.2% on the day, intraday range $58.58-$63.27,
   the $58.60 low tested twice (Dec 8-9), 7-day range $55.27-$72.42.
+  Price has already pushed through $63 once today, so the $64.50
+  target is the next leg of the same move, not a new thesis.
 """
 
 import os
@@ -17,7 +19,7 @@ import os
 LEVEL = "$64.50"          # exact SOL/USD target: tomorrow's close
 DAY = "tomorrow (Dec 10)"  # the day the call is for
 CATALYST = "dip buyers defending the twice-tested $58.60 low"
-MECHANISM = "squeeze shorts through $63"  # who sells/buys, and how it shows
+MECHANISM = "force shorts to cover through $63"  # who is forced to buy, and how it shows
 
 
 def build_sentence() -> str:
