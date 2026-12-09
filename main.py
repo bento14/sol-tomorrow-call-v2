@@ -31,12 +31,14 @@ does not earn its place.
 
 Why the call reads the way it does
 -----------------------------------
-SOL is trading near $62.65, up about 6.2% on the day, after bouncing
-off the $58.60 area twice. A level that holds on a second test stops
-being a guess and becomes a floor buyers are willing to defend, and
-buyers defending a floor while price pushes toward the day's high
-squeezes the traders who sold into the dip. Covering means buying,
-and buying through $63 is what carries the close to $64.50.
+SOL is trading near $62.76, up about 6.7% on the day (Binance
+SOL/USDT, Dec 9 15:37 UTC), after bouncing off the $58.60 area
+twice and already touching a $63.27 high. A level that holds on a
+second test stops being a guess and becomes a floor buyers are
+willing to defend, and buyers defending a floor while price pushes
+toward the day's high squeezes the traders who sold into the dip.
+Covering means buying, and buying through $63 is what carries the
+close to $64.50.
 """
 
 import os
@@ -61,9 +63,19 @@ def sentence_count(text):
     return len(parts)
 
 
+def stray_terminator(text):
+    """True when a sentence-ending mark appears mid-text outside a
+    decimal price: strip prices and decimals first, then any [.!?]
+    with a character after it is a stray terminator, not the one
+    closing the sentence."""
+    cleaned = re.sub(r"\$?\d+\.\d+", "", text.strip())
+    return bool(re.search(r"[.!?](?=.)", cleaned))
+
+
 def validate(text):
     """Gate: 1-160 chars, exactly one line, exactly one sentence,
-    non-blank. Returns an error string, or None when the text passes."""
+    names tomorrow's date (Dec 10) and a $-price level, non-blank.
+    Returns an error string, or None when the text passes."""
     stripped = text.strip()
     if not stripped:
         return "entry is blank"
@@ -71,8 +83,12 @@ def validate(text):
         return "entry must be exactly one line"
     if not MIN_CHARS <= len(text) <= MAX_CHARS:
         return "entry is %d chars, outside the 1-160 range" % len(text)
-    if sentence_count(text) != 1:
+    if sentence_count(text) != 1 or stray_terminator(text):
         return "entry must be exactly one sentence"
+    if "Dec 10" not in text:
+        return "entry must name tomorrow's date (Dec 10)"
+    if not re.search(r"\$\d+(?:\.\d+)?", text):
+        return "entry must contain a $-price level"
     return None
 
 
