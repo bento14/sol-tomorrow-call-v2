@@ -1,33 +1,31 @@
 # SOL Tomorrow: The Sharpest One-Line Call
 
-One sentence, one exact SOL/USD call for tomorrow (Dec 10), one catalyst.
+Entry for the Make.fun bounty **SOL Tomorrow: The Sharpest One-Line Call**
+(`u-bryanphan-sol-tomorrow-the-sharpest-one-line-call-a809fbd4`).
+
+Bounty: https://make.fun/competitions/u-bryanphan-sol-tomorrow-the-sharpest-one-line-call-a809fbd4
 
 ## The call
 
-> SOL closes at $64.50 tomorrow (Dec 10) as dip buyers defending the
-> twice-tested $58.60 low force shorts to cover through $63.
+> SOL closes at $64.50 tomorrow (Dec 10) as dip buyers defending the twice-tested $58.60 low force shorts to cover through $63.
 
-## Why this line
+125 characters, one sentence, one exact level, one day, one catalyst.
 
-- **Complete call first:** exact level ($64.50), day (tomorrow, Dec 10),
-  and single catalyst in one sentence, readable at a glance.
-- **Concrete mechanism:** names who buys (dip buyers defending the
-  twice-tested $58.60 low) and who is forced to buy (shorts covering
-  through $63) — not a vague feel about momentum.
-- **Conviction:** one direction, one level, no hedging.
-- **Angle the field won't have:** the twice-tested $58.60 low is a
-  specific, verifiable level from the Dec 8–9 tape, not generic
-  "momentum" or "ETF flows".
+## Method
 
-## Market anchor (live, Dec 9, 2026 ~15:22 UTC)
-
-SOL ~$62.65, +6.2% on the day, range $58.58–$63.27; 7-day range
-$55.27–$72.42, down ~12% on the week. The call extends today's
-reclaim of $60 toward $64.50 on continued dip buying and short
-covering above $63 — price already pushed through $63 once today.
+Written with the copywriter's headline craft: a specific number up
+front, one concrete mechanism (who buys, who is forced to cover, and
+how that shows in the price), proof inside the line (the $58.60 low
+held twice; the day's high already touched $63.27), and a five-pass
+edit that cut everything that did not earn its place. No hedging, no
+filler.
 
 ## Run
 
 ```
-python3 main.py   # writes /output/entry.txt (125 chars, one sentence)
+python3 main.py
 ```
+
+Writes the sentence to `/output/entry.txt`. The program gates the
+entry itself: 1–160 characters, exactly one line, exactly one
+sentence, non-blank — otherwise it exits 1 without writing.
